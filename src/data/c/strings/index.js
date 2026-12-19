@@ -1,0 +1,1 @@
+export { stringsBasics } from './strings';
