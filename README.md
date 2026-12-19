@@ -20,20 +20,20 @@ Master C from your very first `printf` to pointers, dynamic memory, structs, and
 
 ## 🎯 Why CMastery?
 
-Most C tutorials assume you already know how to code. CMastery starts from **absolute zero**:
+CMastery assumes **zero prior coding knowledge** and teaches C from absolute ground up:
 
-- 🧠 **Zero-Knowledge Standard** — Every keyword, symbol (`#include`, `&`, `*`, `;`), and curly brace explained in plain English.
-- 🔬 **Line-by-Line Breakdowns** — Token-by-token code anatomy cards for every major concept.
-- 🏃 **Step-by-Step Dry Runs** — Watch how the CPU executes loops, recursion, and pointer arithmetic step by step.
-- 💻 **Live Cloud C Compiler** — Write, compile, and run real C programs right in your browser without installing GCC.
+- 🧠 **Zero-Knowledge Standard** — Every keyword, symbol (`#include`, `&`, `*`, `;`), and brace is explained in plain English.
+- 🔬 **Line-by-Line Breakdowns** — Token-by-token code anatomy cards for every core concept.
+- 🏃 **Step-by-Step Dry Runs** — Visual execution steps showing what the CPU does inside loops, recursion, and pointers.
+- 💻 **Live Cloud C Compiler** — Write, compile, and run real C code in-browser without installing GCC.
 - 🧪 **11 Interactive Visual Labs** — Stack vs Heap, Pointers, 2D Arrays, Recursion Call Stack, Sorting, Bitwise, Struct Padding, and more.
-- 🤖 **Built-in C Assistant** — Instant Q&A for common C concepts and beginner bugs.
-- 🏆 **Gamification** — XP, daily streaks with freezes, achievements, confetti, and downloadable certificates.
-- 🌍 **Global Curriculum** — Clean, university-agnostic, systems-programming-focused roadmap.
+- 🤖 **Built-in C Assistant** — Instant Q&A for common C concepts, syntax, and beginner bugs.
+- 🏆 **Gamification** — XP, daily streaks with freezes, achievements, confetti, progress cards, and certificates.
+- 🌍 **Global Curriculum** — Clean, university-agnostic, systems-programming roadmap.
 
 ---
 
-## 🧪 The C Visual Lab (11 Live Simulators)
+## 🧪 C Visual Lab (11 Live Simulators)
 
 No signup required. Everything runs client-side:
 
@@ -43,11 +43,11 @@ No signup required. Everything runs client-side:
 | **Pointer Playground** | Address-of (`&`), dereference (`*`), live pointer arrow |
 | **1D Array Index & Bounds** | Index, offset formula `base + i*4`, out-of-bounds warning |
 | **2D Array Row-Major Layout** | Logical `m[r][c]` grid mapped to contiguous RAM |
-| **Struct Padding & Unions** | Byte alignment, invisible padding, member reordering, union overlay |
+| **Struct Padding & Unions** | Byte alignment, invisible padding, reordering, union overlay |
 | **Loop Trace** | Step-through execution of `for` loop iterations & variable watch |
 | **Recursion Call Stack** | Push/pop call frames for recursive `factorial(n)` |
 | **Sorting Visualizer** | Bubble, Selection, and Insertion sort comparisons & swaps |
-| **Bitwise Playground** | 8-bit interactive `&`, `|`, `^`, `<<`, `>>`, `~` |
+| **Bitwise Playground** | 8-bit interactive `&`, `\|`, `^`, `<<`, `>>`, `~` |
 | **Data Types & Limits** | `sizeof`, LP64 bits, signed vs unsigned ranges, overflow |
 | **String & Null Terminator** | `char[]`, ASCII codes, `\0`, `strlen` vs `sizeof` |
 
@@ -58,10 +58,10 @@ No signup required. Everything runs client-side:
 | # | Module | Highlights |
 | :-: | :--- | :--- |
 | **1** | **C Fundamentals & Linux** | Algorithms, flowcharts, Linux commands, `gcc` pipeline, Hello World anatomy |
-| **2** | **I/O, Operators & Expressions** | `printf`/`scanf`, `%d`/`%f`, modulus, swapping, temperature & time conversions |
-| **3** | **Branching & Control Flow** | `if-else`, `else-if` ladder, `switch-case`, leap year, grading, vowel/consonant |
-| **4–5** | **Looping & Pattern Printing** | `for`, `while`, `do-while`, `break`/`continue`, prime, Armstrong, Fibonacci, GCD/LCM, patterns |
-| **6–7** | **Arrays (1D & 2D)** | Contiguous memory, address math, linear search, duplicates, bubble sort, matrix transpose |
+| **2** | **I/O, Operators & Expressions** | `printf`/`scanf`, `%d`/`%f`, modulus, swapping, temp & time conversions |
+| **3** | **Branching & Control Flow** | `if-else`, `else-if` ladder, `switch-case`, leap year, grading, vowels |
+| **4–5** | **Looping & Pattern Printing** | `for`, `while`, `do-while`, `break`/`continue`, prime, Armstrong, Fibonacci, patterns |
+| **6–7** | **Arrays (1D & 2D)** | Contiguous memory, address math, linear search, duplicates, bubble sort, transpose |
 | **8** | **Functions & Storage Classes** | Prototypes, call by value vs pointers, recursion, `static`/`extern`/`auto`/`register` |
 | **9** | **Character Arrays & Strings** | Null terminator, `string.h`, manual reverse, palindrome, ASCII case conversion |
 | **10** | **Pointers & Dynamic Memory** | `&` and `*`, pointer arithmetic, Stack vs Heap, `malloc`/`calloc`/`realloc`/`free` |
@@ -74,20 +74,113 @@ No signup required. Everything runs client-side:
 
 | Layer | Technology |
 | :--- | :--- |
-| **Frontend** | React 19, Vite 8, Tailwind CSS v4, React Router v7, Zustand (with `persist`) |
+| **Frontend** | React 19, Vite 8, Tailwind CSS v4, React Router v7, Zustand (`persist`) |
 | **Auth** | Clerk (`@clerk/react` Core 3) |
 | **Database & Sync** | Firebase Firestore |
 | **Analytics** | Firebase Analytics |
 | **C Execution** | OnlineCompiler.io API (proxied via Vite `/api` dev proxy) |
-| **Icons & Graphics** | Lucide React, HTML5 Canvas API (certificates & share cards) |
-| **Deployment** | Firebase Hosting + GitHub |
+| **Graphics & Icons** | Lucide React, HTML5 Canvas API (certificates & share cards) |
+| **Hosting** | Firebase Hosting |
 
 ---
 
-## 🚀 Getting Started
+## 🚀 Quick Start
 
-### 1. Clone the Repository
+### 1. Clone & Install
 
 ```bash
 git clone https://github.com/YOUR_USERNAME/cmastery.git
 cd cmastery
+npm install
+```
+
+### 2. Environment Variables
+
+Create `.env.local` in the project root:
+
+```env
+# Clerk Authentication
+VITE_CLERK_PUBLISHABLE_KEY=pk_test_xxxxxxxxxxxxxxxxxxxxxxxx
+
+# Firebase Configuration
+VITE_FIREBASE_API_KEY=AIza...
+VITE_FIREBASE_AUTH_DOMAIN=cmastery-xxxxx.firebaseapp.com
+VITE_FIREBASE_PROJECT_ID=cmastery-xxxxx
+VITE_FIREBASE_STORAGE_BUCKET=cmastery-xxxxx.appspot.com
+VITE_FIREBASE_MESSAGING_SENDER_ID=123456789
+VITE_FIREBASE_APP_ID=1:123456789:web:abcdef
+
+# C Compiler API (OnlineCompiler.io)
+VITE_ONLINECOMPILER_API_KEY=your_api_key_here
+```
+
+> 🔐 `.env.local` is git-ignored and must never be committed.
+
+### 3. Run Locally
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:5173](http://localhost:5173).
+
+### 4. Build & Deploy
+
+```bash
+npm run build
+firebase deploy --only hosting
+```
+
+---
+
+## 📁 Project Structure
+
+```text
+cmastery/
+├── public/
+│   ├── c-sw.js                 # PWA Service Worker
+│   ├── robots.txt
+│   └── sitemap.xml
+├── src/
+│   ├── components/
+│   │   ├── assistant/          # C Assistant bubble & panel
+│   │   ├── challenges/         # MCQ, Predict, CodeFill, Code, Debug
+│   │   ├── lesson/
+│   │   │   ├── SectionRenderer.jsx
+│   │   │   └── widgets/        # 11 interactive C visualizers
+│   │   ├── ChallengeCard.jsx
+│   │   ├── LessonRenderer.jsx
+│   │   ├── LessonCompleteModal.jsx
+│   │   ├── CertificateModal.jsx
+│   │   ├── CompilerBadge.jsx
+│   │   └── Navbar.jsx
+│   ├── data/
+│   │   ├── modules.js          # Module registry + unlock helpers
+│   │   ├── c/                  # Zero-to-hero C lessons by topic
+│   │   └── assistant/          # Local C knowledge base
+│   ├── hooks/                  # Progress sync, SEO, shortcuts, analytics
+│   ├── lib/                    # cRunner, firebase, analytics, certificates
+│   ├── pages/                  # Home, Module, Lesson, Practice, Lab, etc.
+│   └── store/                  # Zustand persisted progress store
+├── firebase.json
+├── .firebaserc
+└── vite.config.js
+```
+
+---
+
+## ⌨️ Keyboard Shortcuts
+
+| Shortcut | Action |
+| :--- | :--- |
+| `Ctrl + K` / `Cmd + K` | Open global search |
+| `?` | Show keyboard shortcuts modal |
+| `Esc` | Close modals / assistant panel |
+
+---
+
+## 👨‍💻 Author
+
+Built with ❤️ by **Shikhar Singh**
+
+**Free forever · No paywalls · Built for future C coders 🚀**
