@@ -68,7 +68,7 @@ export function generateCertificate({ userName, moduleTitle, score, date }) {
 
   ctx.fillStyle = '#64748B'
   ctx.font = '16px sans-serif'
-  ctx.fillText('Verify at cmastery.app', 1080, 850)
+  ctx.fillText('Verify at cmastery-in.web.app', 1040, 850)
 
   return canvas.toDataURL('image/png')
 }
