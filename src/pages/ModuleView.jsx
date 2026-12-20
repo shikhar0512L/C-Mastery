@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { useUser } from '@clerk/react'
 import { useSEO } from '../hooks/useSEO'
@@ -24,6 +24,10 @@ export default function ModuleView() {
   const [showCert, setShowCert] = useState(false)
 
   const mod = modules.find((m) => m.id === moduleId)
+  useSEO({ title: mod?.title, description: mod?.description })
+  useEffect(() => {
+    if (mod) trackModuleView(mod.id, mod.title)
+  }, [mod])
 
   if (!mod) {
     return (
@@ -43,10 +47,6 @@ export default function ModuleView() {
     mod.lessons.length > 0 && completedInMod === mod.lessons.length
 
 
-    useSEO({ title: mod?.title, description: mod?.description })
-useEffect(() => { if (mod) trackModuleView(mod.id, mod.title) }, [mod])
-
-  
   return (
     <div className="max-w-4xl mx-auto px-6 py-10">
       {showCert && (
