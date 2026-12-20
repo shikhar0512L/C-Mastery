@@ -124,8 +124,14 @@ export default function CodeChallenge({ challenge, onComplete }) {
                     <span className="text-emerald-400 font-bold">✓ Passed</span>
                   ) : (
                     <span className="text-rose-300">
-                      Expected: <b className="text-white">{r.expected}</b> · Got:{' '}
-                      <b className="text-white">{r.actual || '(empty)'}</b>
+                      Expected:{' '}
+                      <b className="text-white whitespace-pre-wrap">
+                        {r.expected}
+                      </b>{' '}
+                      · Got:{' '}
+                      <b className="text-white whitespace-pre-wrap">
+                        {r.actual || '(empty)'}
+                      </b>
                     </span>
                   )}
                 </div>

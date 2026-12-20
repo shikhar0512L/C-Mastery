@@ -5,6 +5,10 @@ const COMPILER_ID = "gcc-15";
 let compilerStatus = API_KEY ? "ready" : "missing_key";
 const listeners = new Set();
 
+export function normalizeOutput(output = "") {
+  return String(output ?? "").trim().replace(/\s+/g, " ");
+}
+
 export function getCompilerStatus() {
   return compilerStatus;
 }
@@ -73,7 +77,9 @@ export async function runCodeChallenge(code, testCases = []) {
       const run = await runC(code, tc.input || "");
       const actual = (run.stdout || "").trim();
       const expected = (tc.expectedOutput || "").trim();
-      const passed = run.status === "Accepted" && actual === expected;
+      const passed =
+        run.status === "Accepted" &&
+        normalizeOutput(actual) === normalizeOutput(expected);
 
       results.push({
         index: i + 1,
@@ -108,7 +114,9 @@ export async function runOutputMatch(code, expectedOutput, stdin = "") {
   const actual = (run.stdout || "").trim();
   const expected = (expectedOutput || "").trim();
   return {
-    passed: run.status === "Accepted" && actual === expected,
+    passed:
+      run.status === "Accepted" &&
+      normalizeOutput(actual) === normalizeOutput(expected),
     actual,
     expected,
     status: run.status,

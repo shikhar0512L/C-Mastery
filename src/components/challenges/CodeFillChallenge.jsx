@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { FileCode2, CheckCircle2, XCircle, Loader2 } from 'lucide-react'
-import { runC } from '../../lib/cRunner'
+import { normalizeOutput, runC } from '../../lib/cRunner'
 
 export default function CodeFillChallenge({ challenge, onComplete }) {
   const [filled, setFilled] = useState(() => challenge.blanks.map(() => ''))
@@ -24,7 +24,9 @@ export default function CodeFillChallenge({ challenge, onComplete }) {
       const res = await runC(code)
       const actual = (res.stdout || '').trim()
       const expected = (challenge.expectedOutput || '').trim()
-      const passed = res.status === 'Accepted' && actual === expected
+      const passed =
+        res.status === 'Accepted' &&
+        normalizeOutput(actual) === normalizeOutput(expected)
 
       setResult({ passed, actual, expected, status: res.status, stderr: res.stderr, compileOutput: res.compileOutput })
       if (passed) onComplete()
