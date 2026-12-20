@@ -281,7 +281,7 @@ export const loopingBasics = {
             '2 4 6 8 10 12 14 16 18 20 22 24 26 28 30 32 34 36 38 40 42 44 46 48 50',
         },
       ],
-      hint: 'Loop i = 2; i <= 50; i += 2 (or check i % 2 == 0).',
+      hint: 'Even numbers are spaced two apart, so you can advance by that interval instead of testing every number.',
     },
 
     // 2. Print 1 to n
@@ -295,7 +295,7 @@ export const loopingBasics = {
         { input: '5', expectedOutput: '1 2 3 4 5' },
         { input: '7', expectedOutput: '1 2 3 4 5 6 7' },
       ],
-      hint: 'for (int i = 1; i <= n; i++) printf("%d ", i);',
+      hint: 'Begin at the first natural number and continue increasing until you have included the input limit.',
     },
 
     // 3. Print n to 1
@@ -309,7 +309,7 @@ export const loopingBasics = {
         { input: '5', expectedOutput: '5 4 3 2 1' },
         { input: '7', expectedOutput: '7 6 5 4 3 2 1' },
       ],
-      hint: 'for (int i = n; i >= 1; i--)',
+      hint: 'Start at the input value and move toward one, decreasing the counter on each pass.',
     },
 
     // 4. Sum & Average of 10 numbers
@@ -325,7 +325,7 @@ export const loopingBasics = {
           expectedOutput: 'Sum=55 Avg=5.50',
         },
       ],
-      hint: 'float avg = sum / 10.0f; printf("Sum=%d Avg=%.2f", sum, avg);',
+      hint: 'Keep a running total as each value is read. For the average, ensure the division is floating-point and format it to two decimal places.',
     },
 
     // 5. Sum of digits & Reverse number
@@ -339,7 +339,7 @@ export const loopingBasics = {
         { input: '234', expectedOutput: 'Sum=9 Reverse=432' },
         { input: '1235', expectedOutput: 'Sum=11 Reverse=5321' },
       ],
-      hint: 'int d = n % 10; sum += d; rev = rev * 10 + d; n /= 10;',
+      hint: 'Process one digit at a time from the end of the number. Use each digit for the sum, and shift the current reverse before adding its next digit.',
     },
 
     // 6. Factors of a number
@@ -353,7 +353,7 @@ export const loopingBasics = {
         { input: '6', expectedOutput: '1 2 3 6' },
         { input: '21', expectedOutput: '1 3 7 21' },
       ],
-      hint: 'if (n % i == 0) printf("%d ", i);',
+      hint: 'A factor divides the number evenly, leaving no remainder. Check possible divisors in increasing order.',
     },
 
     // 7. Prime check
@@ -367,7 +367,7 @@ export const loopingBasics = {
         { input: '17', expectedOutput: '17 is a prime number' },
         { input: '25', expectedOutput: '25 is NOT a prime number' },
       ],
-      hint: 'If n <= 1 not prime; loop i = 2 while i*i <= n; if n % i == 0 isPrime = 0.',
+      hint: 'Values below two are not prime. For larger values, look for a divisor; you only need to search up to the square root.',
     },
 
     // 8. Armstrong number (3-digit / cubes)
@@ -381,7 +381,7 @@ export const loopingBasics = {
         { input: '153', expectedOutput: '153 is an Armstrong number' },
         { input: '121', expectedOutput: '121 is not an Armstrong number' },
       ],
-      hint: 'sum += d * d * d;',
+      hint: 'For each digit, calculate its cube and add it to a running total, then compare that total with the original number.',
     },
 
     // 9. Palindrome number
@@ -395,7 +395,7 @@ export const loopingBasics = {
         { input: '121', expectedOutput: '121 is a Palindrome' },
         { input: '234', expectedOutput: '234 is not a Palindrome' },
       ],
-      hint: 'If rev == n print "<n> is a Palindrome" else "<n> is not a Palindrome".',
+      hint: 'Keep a copy of the original value, build its reverse, and compare the two before choosing the message.',
     },
 
     // 10. Fibonacci series
@@ -409,7 +409,7 @@ export const loopingBasics = {
         { input: '5', expectedOutput: '0 1 1 2 3' },
         { input: '10', expectedOutput: '0 1 1 2 3 5 8 13 21 34' },
       ],
-      hint: 'Print a with space each step, then next = a + b; a = b; b = next.',
+      hint: 'Each new term comes from the previous two. Keep those two values updated as you move through the requested number of terms.',
     },
 
     // 11. Factorial & Strong number
@@ -423,7 +423,7 @@ export const loopingBasics = {
         { input: '145', expectedOutput: '145 is a Strong number' },
         { input: '121', expectedOutput: '121 is not a Strong number' },
       ],
-      hint: 'Nested loop: outer while extracts digit, inner for computes fact = 1..digit.',
+      hint: 'For each digit, calculate that digit’s factorial and add it to a total; after processing every digit, compare the total with the original number.',
     },
 
     // 12. GCD and LCM
@@ -437,7 +437,7 @@ export const loopingBasics = {
         { input: '12 18', expectedOutput: 'GCD=6 LCM=36' },
         { input: '8 12', expectedOutput: 'GCD=4 LCM=24' },
       ],
-      hint: 'while (y != 0) { temp = y; y = x % y; x = temp; } // x is GCD.',
+      hint: 'Use the Euclidean idea: repeatedly replace the pair with the smaller value and the remainder until the remainder becomes zero. Use the resulting divisor to find the LCM.',
     },
 
     // 13. Star pattern
@@ -448,7 +448,7 @@ export const loopingBasics = {
       starterCode:
         '#include <stdio.h>\n\nint main() {\n    int n;\n    scanf("%d", &n);\n    // nested loops: row 1..n, col 1..row\n    return 0;\n}',
       testCases: [{ input: '4', expectedOutput: '*\n**\n***\n****' }],
-      hint: 'Inner loop prints "*", then printf("\\n") after inner loop.',
+      hint: 'Treat each row as its own repetition: the row number determines how many stars appear before moving to a new line.',
     },
 
     // 14. Predict output (do-while)

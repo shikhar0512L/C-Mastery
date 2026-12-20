@@ -99,7 +99,7 @@ export const structsBasics = {
       starterCode:
         '#include <stdio.h>\n\nstruct Book {\n    int id;\n    float price;\n};\n\nint main() {\n    struct Book b;\n    scanf("%d %f", &b.id, &b.price);\n    printf("Book %d costs %.2f", b.id, b.price);\n    return 0;\n}',
       testCases: [{ input: '101 450.5', expectedOutput: 'Book 101 costs 450.50' }],
-      hint: 'Use b.id and b.price with scanf & and %.2f.',
+      hint: 'Read the values into the corresponding struct fields, then format the price with two decimal places.',
     },
     {
       type: 'code-challenge',
@@ -108,7 +108,7 @@ export const structsBasics = {
       starterCode:
         '#include <stdio.h>\n\nstruct Student {\n    int roll;\n    char name[30];\n    float marks;\n};\n\nint main() {\n    struct Student s[2];\n    for (int i = 0; i < 2; i++) {\n        scanf("%d %s %f", &s[i].roll, s[i].name, &s[i].marks);\n    }\n    // find topper\n    return 0;\n}',
       testCases: [{ input: '1 Aarav 85 2 Meera 92.5', expectedOutput: 'Topper: Meera' }],
-      hint: 'Compare s[1].marks > s[0].marks.',
+      hint: 'Compare the students’ marks and use the name belonging to the higher score.',
     },
     {
       type: 'code-challenge',
@@ -117,7 +117,7 @@ export const structsBasics = {
       starterCode:
         '#include <stdio.h>\n\nstruct Point {\n    int x, y;\n};\n\nint main() {\n    struct Point pt;\n    struct Point *p = &pt;\n    scanf("%d %d", &p->x, &p->y);\n    printf("Sum=%d", p->x + p->y);\n    return 0;\n}',
       testCases: [{ input: '4 9', expectedOutput: 'Sum=13' }],
-      hint: 'p->x accesses pt.x through pointer p.',
+      hint: 'When accessing a struct through a pointer, C provides a member-access operator specifically for that case.',
     },
     {
       type: 'code-challenge',
@@ -126,7 +126,7 @@ export const structsBasics = {
       starterCode:
         '#include <stdio.h>\n\ntypedef struct {\n    int real;\n    int imag;\n} Complex;\n\nint main() {\n    Complex a, b, c;\n    scanf("%d %d", &a.real, &a.imag);\n    scanf("%d %d", &b.real, &b.imag);\n    c.real = a.real + b.real;\n    c.imag = a.imag + b.imag;\n    printf("%d+%di", c.real, c.imag);\n    return 0;\n}',
       testCases: [{ input: '2 3 4 5', expectedOutput: '6+8i' }],
-      hint: 'Add real parts and imag parts separately.',
+      hint: 'Treat a complex number as two components: combine the real components together and the imaginary components together.',
     },
     {
       type: 'predict-output',

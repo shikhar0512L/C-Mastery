@@ -125,7 +125,7 @@ export const functionsBasics = {
       starterCode:
         '#include <stdio.h>\n\nint square(int n) {\n    return n * n;\n}\n\nint main() {\n    int n;\n    scanf("%d", &n);\n    // call square and print\n    return 0;\n}',
       testCases: [{ input: '6', expectedOutput: 'Square = 36' }],
-      hint: 'printf("Square = %d", square(n));',
+      hint: 'Call the function with the input value, then use its returned value in the output.',
     },
     {
       type: 'code-challenge',
@@ -137,7 +137,7 @@ export const functionsBasics = {
         { input: '5', expectedOutput: 'Factorial is 120' },
         { input: '4', expectedOutput: 'Factorial is 24' },
       ],
-      hint: 'printf("Factorial is %d", fact(n));',
+      hint: 'The recursive function computes the result; use that returned value when producing the requested message.',
     },
     {
       type: 'code-challenge',
@@ -149,7 +149,7 @@ export const functionsBasics = {
         { input: '17', expectedOutput: '17 is a prime number' },
         { input: '25', expectedOutput: '25 is NOT a prime number' },
       ],
-      hint: 'if (isPrime(n)) printf("%d is a prime number", n); else printf("%d is NOT a prime number", n);',
+      hint: 'Use the function’s return value as a condition to choose between the prime and non-prime messages.',
     },
     {
       type: 'code-challenge',
@@ -158,7 +158,7 @@ export const functionsBasics = {
       starterCode:
         '#include <stdio.h>\n\nvoid swap(int *a, int *b) {\n    int t = *a;\n    *a = *b;\n    *b = t;\n}\n\nint main() {\n    int a, b;\n    scanf("%d %d", &a, &b);\n    swap(&a, &b);\n    printf("a=%d b=%d", a, b);\n    return 0;\n}',
       testCases: [{ input: '10 20', expectedOutput: 'a=20 b=10' }],
-      hint: 'Pass &a and &b into swap.',
+      hint: 'The function needs access to the original variables so its changes persist after it returns.',
     },
     {
       type: 'code-challenge',
@@ -167,7 +167,7 @@ export const functionsBasics = {
       starterCode:
         '#include <stdio.h>\n\nvoid counter() {\n    static int c = 0;\n    c++;\n    printf("%d ", c);\n}\n\nint main() {\n    counter();\n    counter();\n    counter();\n    return 0;\n}',
       testCases: [{ input: '', expectedOutput: '1 2 3' }],
-      hint: 'static int c retains its value between function calls.',
+      hint: 'Choose a storage duration that preserves the counter between calls instead of recreating it each time.',
     },
     {
       type: 'predict-output',

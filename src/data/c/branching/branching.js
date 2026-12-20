@@ -119,7 +119,7 @@ export const branchingBasics = {
         { input: '80 990', expectedOutput: 'The largest number is 990' },
         { input: '45 12', expectedOutput: 'The largest number is 45' },
       ],
-      hint: 'if (a > b) printf("The largest number is %d", a); else printf("The largest number is %d", b);',
+      hint: 'Compare the two values, then choose the one that is not smaller for the output.',
     },
     {
       type: 'code-challenge',
@@ -131,7 +131,7 @@ export const branchingBasics = {
         { input: '19', expectedOutput: '19 is an ODD number' },
         { input: '100', expectedOutput: '100 is an EVEN number' },
       ],
-      hint: 'If n % 2 == 0 it is EVEN, otherwise ODD.',
+      hint: 'Think about whether the number can be split into pairs with nothing left over.',
     },
     {
       type: 'code-challenge',
@@ -143,7 +143,7 @@ export const branchingBasics = {
         { input: '2005', expectedOutput: '2005 is not a leap year.' },
         { input: '1996', expectedOutput: '1996 is a leap year.' },
       ],
-      hint: 'if ((y % 400 == 0) || (y % 4 == 0 && y % 100 != 0))',
+      hint: 'Years divisible by four are usually leap years, but century years need an extra check; every 400th year is an exception to that exception.',
     },
     {
       type: 'code-challenge',
@@ -156,7 +156,7 @@ export const branchingBasics = {
         { input: '77', expectedOutput: 'Secured grade is A' },
         { input: '55', expectedOutput: 'Secured grade is C' },
       ],
-      hint: 'Start checking from marks >= 90 downwards.',
+      hint: 'Check the grade bands from highest to lowest so a score is matched to its correct range only once.',
     },
     {
       type: 'code-challenge',
@@ -168,7 +168,7 @@ export const branchingBasics = {
         { input: '3', expectedOutput: 'This is Wednesday' },
         { input: '0', expectedOutput: 'This is Sunday' },
       ],
-      hint: 'case 3: printf("This is Wednesday"); break;',
+      hint: 'Create one switch branch for each weekday number, and prevent execution from continuing into the next branch.',
     },
     {
       type: 'code-challenge',
@@ -180,7 +180,7 @@ export const branchingBasics = {
         { input: 'B', expectedOutput: 'B is a consonant' },
         { input: '%', expectedOutput: '% is not an alphabet' },
       ],
-      hint: 'Use ch >= \'a\' && ch <= \'z\' or ch >= \'A\' && ch <= \'Z\'.',
+      hint: 'First decide whether the character is a letter; then compare it against the vowel set without being tripped up by letter case.',
     },
     {
       type: 'predict-output',

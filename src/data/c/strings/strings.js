@@ -111,7 +111,7 @@ export const stringsBasics = {
       starterCode:
         '#include <stdio.h>\n\nint main() {\n    char s[100];\n    scanf("%s", s);\n    int len = 0;\n    while (s[len] != \'\\0\') len++;\n    printf("Length = %d", len);\n    return 0;\n}',
       testCases: [{ input: 'CODE', expectedOutput: 'Length = 4' }],
-      hint: 'Increment len until s[len] == \'\\0\'.',
+      hint: 'A C string ends with a special terminator. Count characters until you reach it.',
     },
     {
       type: 'code-challenge',
@@ -120,7 +120,7 @@ export const stringsBasics = {
       starterCode:
         '#include <stdio.h>\n#include <string.h>\n\nint main() {\n    char s[100];\n    scanf("%s", s);\n    // print reversed\n    return 0;\n}',
       testCases: [{ input: 'CODE', expectedOutput: 'EDOC' }],
-      hint: 'Loop from strlen(s) - 1 down to 0.',
+      hint: 'The final character comes just before the terminator; traverse the characters in the opposite direction.',
     },
     {
       type: 'code-challenge',
@@ -132,7 +132,7 @@ export const stringsBasics = {
         { input: 'MADAM', expectedOutput: 'MADAM is a Palindrome' },
         { input: 'HELLO', expectedOutput: 'HELLO is not a Palindrome' },
       ],
-      hint: 'Two pointers i = 0, j = len - 1; while (i < j) if (s[i] != s[j]) not palindrome.',
+      hint: 'Compare matching characters from the two ends and work inward; any mismatch means the string is not a palindrome.',
     },
     {
       type: 'code-challenge',
@@ -141,7 +141,7 @@ export const stringsBasics = {
       starterCode:
         '#include <stdio.h>\n\nint main() {\n    char s[100];\n    scanf("%s", s);\n    int v = 0, c = 0;\n    // count vowels and consonants\n    return 0;\n}',
       testCases: [{ input: 'hello', expectedOutput: 'Vowels=2 Consonants=3' }],
-      hint: 'Check each char until \'\\0\': if a/e/i/o/u -> v++, else if between a-z -> c++.',
+      hint: 'Inspect each letter and classify it as a vowel or a consonant; keep separate counts for the two groups.',
     },
     {
       type: 'code-challenge',
@@ -150,7 +150,7 @@ export const stringsBasics = {
       starterCode:
         '#include <stdio.h>\n\nint main() {\n    char s[100];\n    scanf("%s", s);\n    for (int i = 0; s[i] != \'\\0\'; i++) {\n        // convert lowercase to uppercase\n    }\n    printf("%s", s);\n    return 0;\n}',
       testCases: [{ input: 'coder', expectedOutput: 'CODER' }],
-      hint: 'if (s[i] >= \'a\' && s[i] <= \'z\') s[i] = s[i] - 32;',
+      hint: 'Character encodings place lowercase and uppercase letters in predictable ranges; convert only lowercase letters, or use a standard character-conversion function.',
     },
     {
       type: 'predict-output',

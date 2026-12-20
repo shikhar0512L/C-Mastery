@@ -162,7 +162,7 @@ export const ioExpressions = {
       starterCode:
         '#include <stdio.h>\n\nint main() {\n    int a, b;\n    scanf("%d %d", &a, &b);\n    // print sum\n    return 0;\n}',
       testCases: [{ input: '12 13', expectedOutput: 'Sum is 25.' }],
-      hint: 'printf("Sum is %d.", a + b);',
+      hint: 'Combine the two input values with the addition operation, then print the result using the exact requested wording.',
     },
 
     // 2. Centigrade to Fahrenheit
@@ -178,7 +178,7 @@ export const ioExpressions = {
           expectedOutput: 'The Fahrenheit temperature is: 86.00',
         },
       ],
-      hint: 'printf("The Fahrenheit temperature is: %.2f", f);',
+      hint: 'The conversion is already calculated; focus on formatting the output so the temperature always shows two digits after the decimal point.',
     },
 
     // 3. Predict output: Circle area
@@ -204,7 +204,7 @@ export const ioExpressions = {
             'Before Swapping num1=10, num2=20\nAfter Swapping num1=20, num2=10',
         },
       ],
-      hint: 'temp = a; a = b; b = temp; printf("After Swapping num1=%d, num2=%d", a, b);',
+      hint: 'Before changing either value, save one of them somewhere safe. Then move the other value and restore the saved one.',
     },
 
     // 5. Seconds to H:M:S (FIXED: 8860 seconds)
@@ -221,7 +221,7 @@ export const ioExpressions = {
             '8860 second = 2 Hour, 27 Minute and 40 Second',
         },
       ],
-      hint: 'h = sec / 3600; m = (sec % 3600) / 60; s = sec % 60;',
+      hint: 'Use whole-number division to find complete hours, then use the leftover seconds to determine minutes and seconds.',
     },
 
     // 6. Paisa to Rupee and Paisa
@@ -237,7 +237,7 @@ export const ioExpressions = {
           expectedOutput: '550 paisa = 5 Rupee and 50 paisa',
         },
       ],
-      hint: 'rupee = paisa / 100; rem = paisa % 100;',
+      hint: 'There are 100 paisa in one rupee. Separate the complete groups of 100 from what remains.',
     },
 
     // 7. Meter to Km and Meter
@@ -253,7 +253,7 @@ export const ioExpressions = {
           expectedOutput: '2430 meter = 2 Km and 430 meters.',
         },
       ],
-      hint: 'km = m / 1000; rem = m % 1000;',
+      hint: 'There are 1000 meters in one kilometer. Find the complete kilometers and keep the leftover meters separate.',
     },
 
     // 8. Code-Fill: 3-digit sum without loops

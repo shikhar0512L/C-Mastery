@@ -115,7 +115,7 @@ export const arraysBasics = {
       testCases: [
         { input: '5 45 35 38 31 49', expectedOutput: 'Sum of the numbers stored in array: 198' },
       ],
-      hint: 'Loop i = 0..n-1 and add arr[i] to sum.',
+      hint: 'Visit each element in the array once and keep a running total.',
     },
     {
       type: 'code-challenge',
@@ -126,7 +126,7 @@ export const arraysBasics = {
       testCases: [
         { input: '5 45 35 38 31 49', expectedOutput: 'Largest element stored in an array: 49' },
       ],
-      hint: 'Assume arr[0] is largest, update when arr[i] > largest.',
+      hint: 'Use one element as your current best, then compare it with each remaining value and keep whichever is larger.',
     },
     {
       type: 'code-challenge',
@@ -138,7 +138,7 @@ export const arraysBasics = {
         { input: '5 11 22 33 44 55 44', expectedOutput: 'Number found at the location = 4' },
         { input: '5 11 22 33 44 55 77', expectedOutput: 'Number not found' },
       ],
-      hint: 'Check arr[i] == key; print i + 1 when found.',
+      hint: 'Examine the elements one by one until the target is found or there are no elements left; remember the requested position is one-based.',
     },
     {
       type: 'code-challenge',
@@ -149,7 +149,7 @@ export const arraysBasics = {
       testCases: [
         { input: '5 7 6 4 5 2', expectedOutput: '2 4 5 6 7' },
       ],
-      hint: 'Nested loops: i from 0..n-2, j from 0..n-i-2; swap if arr[j] > arr[j+1].',
+      hint: 'Repeatedly compare neighboring values and move an out-of-order larger value toward the end of the array.',
     },
     {
       type: 'code-challenge',
@@ -160,7 +160,7 @@ export const arraysBasics = {
       testCases: [
         { input: '5 1 1 2 3 3', expectedOutput: 'Total number of duplicate elements found in the array: 2' },
       ],
-      hint: 'For each i, check if arr[i] appeared earlier or count distinct values with frequency > 1.',
+      hint: 'A value is a duplicate when it has appeared before. Count each repeated occurrence according to the wording of the prompt.',
     },
     {
       type: 'code-challenge',
@@ -171,7 +171,7 @@ export const arraysBasics = {
       testCases: [
         { input: '2 3 1 2 3 4 5 6', expectedOutput: '1 4\n2 5\n3 6' },
       ],
-      hint: 'Print m[col][row] with outer loop col < c and inner loop row < r.',
+      hint: 'A transpose swaps the row and column roles: when displaying the result, walk through each original column as a new row.',
     },
     {
       type: 'predict-output',

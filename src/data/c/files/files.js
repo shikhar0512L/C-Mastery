@@ -116,7 +116,7 @@ export const filesBasics = {
       starterCode:
         '#include <stdio.h>\n\nint main() {\n    char s[100];\n    scanf("%s", s);\n    FILE *fp = fopen("out.txt", "w");\n    if (!fp) return 1;\n    fprintf(fp, "%s", s);\n    fclose(fp);\n    // reopen, read and print\n    return 0;\n}',
       testCases: [{ input: 'CMastery', expectedOutput: 'CMastery' }],
-      hint: 'Open "out.txt" with "r", use fscanf(fp, "%s", buf), printf, fclose.',
+      hint: 'After writing, close the file and reopen it for reading. Read the stored word, display it, and close the file again.',
     },
     {
       type: 'code-challenge',
@@ -127,7 +127,7 @@ export const filesBasics = {
       testCases: [
         { input: '', expectedOutput: 'Hi\nThere\nLines=2' },
       ],
-      hint: 'Use "w" for Hi, close, then "a" for There, close, then "r" with fgets loop.',
+      hint: 'Writing mode starts a fresh file, while append mode adds to its end. After both writes, read the file line by line and count the lines.',
     },
     {
       type: 'code-challenge',
@@ -136,7 +136,7 @@ export const filesBasics = {
       starterCode:
         '#include <stdio.h>\n\nint main() {\n    FILE *fp = fopen("data.txt", "w");\n    fprintf(fp, "ABCDE");\n    fclose(fp);\n    // reopen "r", count using fgetc until EOF\n    return 0;\n}',
       testCases: [{ input: '', expectedOutput: 'Chars=5' }],
-      hint: 'int ch; while ((ch = fgetc(fp)) != EOF) count++;',
+      hint: 'Read one character at a time and increase the count until the file reports that there is no more input.',
     },
     {
       type: 'code-challenge',
@@ -145,7 +145,7 @@ export const filesBasics = {
       starterCode:
         '#include <stdio.h>\n\nstruct Rec { int id; float score; };\n\nint main() {\n    struct Rec r, out;\n    scanf("%d %f", &r.id, &r.score);\n    FILE *fp = fopen("rec.txt", "w");\n    fprintf(fp, "%d %.2f", r.id, r.score);\n    fclose(fp);\n    // read back from rec.txt and print\n    return 0;\n}',
       testCases: [{ input: '7 88.5', expectedOutput: '7 88.50' }],
-      hint: 'fscanf(fp, "%d %f", &out.id, &out.score); printf("%d %.2f", out.id, out.score);',
+      hint: 'Reopen the file, read each field back into the matching struct member, then print the score with two decimal places.',
     },
     {
       type: 'predict-output',

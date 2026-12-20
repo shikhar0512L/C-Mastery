@@ -146,7 +146,7 @@ export const helloWorld = {
       starterCode:
         '#include <stdio.h>\n\nint main() {\n    // write your code here\n    return 0;\n}',
       testCases: [{ input: '', expectedOutput: 'CMastery' }],
-      hint: 'printf("CMastery\\n");',
+      hint: 'Use the standard output function and make sure the displayed text matches the requested word exactly.',
     },
 
     // 6. Debug Challenge

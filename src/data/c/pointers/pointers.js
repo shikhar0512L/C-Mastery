@@ -125,7 +125,7 @@ export const pointersBasics = {
       starterCode:
         '#include <stdio.h>\n\nint main() {\n    int x;\n    scanf("%d", &x);\n    int *p = &x;\n    printf("Value=%d Double=%d", *p, (*p) * 2);\n    return 0;\n}',
       testCases: [{ input: '7', expectedOutput: 'Value=7 Double=14' }],
-      hint: 'Use *p to access x’s value.',
+      hint: 'A pointer stores an address; use the dereference operation when you need the value at that address.',
     },
     {
       type: 'code-challenge',
@@ -134,7 +134,7 @@ export const pointersBasics = {
       starterCode:
         '#include <stdio.h>\n\nvoid swap(int *a, int *b) {\n    int t = *a; *a = *b; *b = t;\n}\n\nint main() {\n    int x, y;\n    scanf("%d %d", &x, &y);\n    swap(&x, &y);\n    printf("%d %d", x, y);\n    return 0;\n}',
       testCases: [{ input: '15 25', expectedOutput: '25 15' }],
-      hint: 'Pass &x and &y to swap.',
+      hint: 'To let a function change the caller’s variables, give it their addresses and work through its pointer parameters.',
     },
     {
       type: 'code-challenge',
@@ -143,7 +143,7 @@ export const pointersBasics = {
       starterCode:
         '#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int n, sum = 0;\n    scanf("%d", &n);\n    int *arr = (int*)malloc(n * sizeof(int));\n    // read, sum, print, free\n    return 0;\n}',
       testCases: [{ input: '4 10 20 30 40', expectedOutput: 'Sum=100' }],
-      hint: 'Loop scanf("%d", &arr[i]), add to sum, then free(arr).',
+      hint: 'After allocating space, fill each element and include it in a running total. Release the allocated memory when finished.',
     },
     {
       type: 'code-challenge',
@@ -152,7 +152,7 @@ export const pointersBasics = {
       starterCode:
         '#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int n;\n    scanf("%d", &n);\n    int *arr = (int*)calloc(n, sizeof(int));\n    // print first and free\n    return 0;\n}',
       testCases: [{ input: '3', expectedOutput: 'First=0' }],
-      hint: 'calloc zero-initializes all elements, unlike malloc.',
+      hint: 'Consider how the two allocation functions initialize newly reserved memory before anything is assigned to it.',
     },
     {
       type: 'code-challenge',
@@ -161,7 +161,7 @@ export const pointersBasics = {
       starterCode:
         '#include <stdio.h>\n\nint main() {\n    int arr[4] = {5, 10, 15, 20};\n    int *p = arr;\n    printf("%d", *(p + 2) * 2);\n    return 0;\n}',
       testCases: [{ input: '', expectedOutput: '30' }],
-      hint: 'p + 2 points to arr[2] = 15.',
+      hint: 'Pointer arithmetic advances by array elements, and array indexing starts at zero.',
     },
     {
       type: 'predict-output',
