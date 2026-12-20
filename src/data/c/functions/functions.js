@@ -118,57 +118,68 @@ export const functionsBasics = {
   ],
 
   challenges: [
+    // 1. square() — user must implement return + call
     {
       type: 'code-challenge',
       prompt:
-        'Write a function int square(int n) that returns n*n. Read n in main and print Square = <result>. Input: 6 -> Output: Square = 36',
+        'Complete the function square(int n) to return n*n, then call it in main to print: Square = <result>. Input: 6 -> Output: Square = 36',
       starterCode:
-        '#include <stdio.h>\n\nint square(int n) {\n    return n * n;\n}\n\nint main() {\n    int n;\n    scanf("%d", &n);\n    // call square and print\n    return 0;\n}',
+        '#include <stdio.h>\n\nint square(int n) {\n    // TODO: return n * n\n    return 0;\n}\n\nint main() {\n    int n;\n    scanf("%d", &n);\n    // TODO: call square(n) and print "Square = %d"\n    return 0;\n}',
       testCases: [{ input: '6', expectedOutput: 'Square = 36' }],
-      hint: 'Call the function with the input value, then use its returned value in the output.',
+      hint: 'Inside square: return n * n; Inside main: printf("Square = %d", square(n));',
     },
+
+    // 2. recursive factorial — user must write recursion
     {
       type: 'code-challenge',
       prompt:
-        'Write a recursive function to compute factorial of n. Input: 5 -> Output: Factorial is 120',
+        'Complete the recursive function fact(int n) to return n!. Input: 5 -> Output: Factorial is 120',
       starterCode:
-        '#include <stdio.h>\n\nint fact(int n) {\n    if (n <= 1) return 1;\n    return n * fact(n - 1);\n}\n\nint main() {\n    int n;\n    scanf("%d", &n);\n    // print Factorial is <res>\n    return 0;\n}',
+        '#include <stdio.h>\n\nint fact(int n) {\n    // TODO: base case (n <= 1) and recursive step (n * fact(n - 1))\n    return 0;\n}\n\nint main() {\n    int n;\n    scanf("%d", &n);\n    // TODO: call fact(n) and print "Factorial is %d"\n    return 0;\n}',
       testCases: [
         { input: '5', expectedOutput: 'Factorial is 120' },
         { input: '4', expectedOutput: 'Factorial is 24' },
       ],
-      hint: 'The recursive function computes the result; use that returned value when producing the requested message.',
+      hint: 'if (n <= 1) return 1; else return n * fact(n - 1);',
     },
+
+    // 3. isPrime() — user must write prime logic
     {
       type: 'code-challenge',
       prompt:
-        'Write a function isPrime(int n) returning 1 if prime else 0. Input: 17 -> Output: 17 is a prime number',
+        'Complete isPrime(int n) to return 1 if prime else 0. Input: 17 -> Output: 17 is a prime number | Input: 25 -> Output: 25 is NOT a prime number',
       starterCode:
-        '#include <stdio.h>\n\nint isPrime(int n) {\n    if (n <= 1) return 0;\n    for (int i = 2; i * i <= n; i++) {\n        if (n % i == 0) return 0;\n    }\n    return 1;\n}\n\nint main() {\n    int n;\n    scanf("%d", &n);\n    // call isPrime and print\n    return 0;\n}',
+        '#include <stdio.h>\n\nint isPrime(int n) {\n    // TODO: return 1 if n is prime, else 0\n    return 0;\n}\n\nint main() {\n    int n;\n    scanf("%d", &n);\n    // TODO: use isPrime(n) and print the exact required message\n    return 0;\n}',
       testCases: [
         { input: '17', expectedOutput: '17 is a prime number' },
         { input: '25', expectedOutput: '25 is NOT a prime number' },
       ],
-      hint: 'Use the function’s return value as a condition to choose between the prime and non-prime messages.',
+      hint: 'Check n <= 1; loop i = 2 while i * i <= n; if n % i == 0 return 0; otherwise return 1.',
     },
+
+    // 4. swap() using pointers — user must write pointer swap
     {
       type: 'code-challenge',
       prompt:
-        'Write a function swap(int *a, int *b) using pointers. Input: 10 20 -> Output: a=20 b=10',
+        'Complete swap(int *a, int *b) using pointers so it swaps two integers. Input: 10 20 -> Output: a=20 b=10',
       starterCode:
-        '#include <stdio.h>\n\nvoid swap(int *a, int *b) {\n    int t = *a;\n    *a = *b;\n    *b = t;\n}\n\nint main() {\n    int a, b;\n    scanf("%d %d", &a, &b);\n    swap(&a, &b);\n    printf("a=%d b=%d", a, b);\n    return 0;\n}',
+        '#include <stdio.h>\n\nvoid swap(int *a, int *b) {\n    // TODO: swap values using temporary variable and dereference (*a, *b)\n}\n\nint main() {\n    int a, b;\n    scanf("%d %d", &a, &b);\n    swap(&a, &b);\n    printf("a=%d b=%d", a, b);\n    return 0;\n}',
       testCases: [{ input: '10 20', expectedOutput: 'a=20 b=10' }],
-      hint: 'The function needs access to the original variables so its changes persist after it returns.',
+      hint: 'int t = *a; *a = *b; *b = t;',
     },
+
+    // 5. static counter — user must add static and increment
     {
       type: 'code-challenge',
       prompt:
-        'Use static storage class inside a function to print 1 2 3 across three calls.',
+        'Complete counter() using static storage class so calling it 3 times prints: 1 2 3',
       starterCode:
-        '#include <stdio.h>\n\nvoid counter() {\n    static int c = 0;\n    c++;\n    printf("%d ", c);\n}\n\nint main() {\n    counter();\n    counter();\n    counter();\n    return 0;\n}',
+        '#include <stdio.h>\n\nvoid counter() {\n    // TODO: declare static int c = 0; increment and print "%d "\n}\n\nint main() {\n    counter();\n    counter();\n    counter();\n    return 0;\n}',
       testCases: [{ input: '', expectedOutput: '1 2 3' }],
-      hint: 'Choose a storage duration that preserves the counter between calls instead of recreating it each time.',
+      hint: 'static int c = 0; c++; printf("%d ", c);',
     },
+
+    // 6. Predict output (call by value)
     {
       type: 'predict-output',
       code: '#include <stdio.h>\nvoid change(int x) { x = 100; }\nint main() {\n    int a = 5;\n    change(a);\n    printf("%d", a);\n    return 0;\n}',
@@ -176,6 +187,8 @@ export const functionsBasics = {
       explanation:
         'C uses call by value: change() receives a copy of a, so modifying x does not affect a in main.',
     },
+
+    // 7. Debug missing base case
     {
       type: 'debug-code',
       prompt:

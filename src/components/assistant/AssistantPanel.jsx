@@ -8,6 +8,10 @@ import {
   Download,
   Sparkles,
   ArrowUpRight,
+  Copy,
+  Check,
+  Cpu,
+  Bug,
 } from 'lucide-react'
 import { searchKnowledge } from '../../lib/assistantSearch'
 import { QUICK_QUESTIONS } from '../../data/assistant/knowledge'
@@ -15,7 +19,37 @@ import { exportChatAsText } from '../../lib/chatExport'
 
 const WELCOME = {
   role: 'assistant',
-  text: 'Hi! I am your CMastery C Assistant ⚡ Ask me anything about pointers, memory, strings, structs, loops, or common C bugs.',
+  category: 'CMastery Assistant',
+  text: 'Hi! I am your C Assistant ⚡ Ask any zero-to-hero C question OR paste a compiler/runtime error (e.g. expected \';\', segmentation fault, missing &) and I will give the exact fix with code.',
+}
+
+function CodeBlock({ code }) {
+  const [copied, setCopied] = useState(false)
+
+  function handleCopy() {
+    navigator.clipboard.writeText(code)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 1500)
+  }
+
+  return (
+    <div className="relative mt-2.5 rounded-lg border border-[#1E293B] bg-[#0B0F17] overflow-hidden">
+      <button
+        onClick={handleCopy}
+        className="absolute top-2 right-2 p-1.5 rounded-md bg-[#131A26] border border-[#1E293B] text-slate-400 hover:text-cyan-400 transition"
+        title="Copy code"
+      >
+        {copied ? (
+          <Check className="w-3.5 h-3.5 text-emerald-400" />
+        ) : (
+          <Copy className="w-3.5 h-3.5" />
+        )}
+      </button>
+      <pre className="p-3 pr-10 text-[11px] font-mono text-cyan-300 overflow-x-auto leading-relaxed">
+        <code>{code}</code>
+      </pre>
+    </div>
+  )
 }
 
 export default function AssistantPanel({ open, onClose }) {
@@ -39,17 +73,20 @@ export default function AssistantPanel({ open, onClose }) {
       replies = [
         {
           role: 'assistant',
+          category: 'Suggestion',
           text:
-            'I could not find an exact match in my C knowledge base yet. Try asking about: pointers, malloc/calloc, arrays, strings, struct padding, recursion, bitwise operators, file modes, or segmentation fault.',
+            'I could not find an exact match. Try asking about pointers, malloc/calloc, integer division trap, scanf &, struct padding, strings \\0, fopen modes, or paste the exact compiler error line.',
         },
       ]
     } else {
-      replies = matches.slice(0, 2).map((item) => ({
+      replies = matches.map((item) => ({
         role: 'assistant',
+        category: item.category || 'C Concept',
         title: item.question,
         text: item.answer,
         code: item.code,
         lessonLink: item.lessonLink,
+        labLink: item.labLink,
       }))
     }
 
@@ -64,7 +101,7 @@ export default function AssistantPanel({ open, onClose }) {
   if (!open) return null
 
   return (
-    <div className="fixed inset-y-0 right-0 z-50 w-full sm:w-[420px] bg-[#0F1520] border-l border-[#1E293B] shadow-2xl flex flex-col">
+    <div className="fixed inset-y-0 right-0 z-50 w-full sm:w-[430px] bg-[#0F1520] border-l border-[#1E293B] shadow-2xl flex flex-col">
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3.5 border-b border-[#1E293B] bg-[#131A26]">
         <div className="flex items-center gap-2.5">
@@ -75,8 +112,12 @@ export default function AssistantPanel({ open, onClose }) {
             <div className="text-sm font-bold text-white flex items-center gap-1.5">
               C Assistant <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
             </div>
-            <div className="text-[11px] text-slate-400">
-              Instant C knowledge base
+            <div className="text-[11px] text-slate-400 flex items-center gap-2">
+              <span>45+ C Topics</span>
+              <span className="text-slate-600">·</span>
+              <span className="text-emerald-400 inline-flex items-center gap-1">
+                <Bug className="w-3 h-3" /> Error Debugger
+              </span>
             </div>
           </div>
         </div>
@@ -113,31 +154,47 @@ export default function AssistantPanel({ open, onClose }) {
             key={idx}
             className={`rounded-xl border p-3.5 text-xs leading-relaxed ${
               m.role === 'user'
-                ? 'ml-8 border-cyan-500/30 bg-cyan-950/20 text-cyan-100'
-                : 'mr-2 border-[#1E293B] bg-[#131A26] text-slate-300'
+                ? 'ml-8 border-cyan-500/35 bg-cyan-950/25 text-cyan-50'
+                : 'mr-1 border-[#1E293B] bg-[#131A26] text-slate-300'
             }`}
           >
+            {m.category && (
+              <div className="inline-block text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-md bg-cyan-500/10 border border-cyan-500/25 text-cyan-400 mb-2">
+                {m.category}
+              </div>
+            )}
+
             {m.title && (
               <div className="font-bold text-white text-sm mb-1.5">
                 {m.title}
               </div>
             )}
+
             <div className="whitespace-pre-wrap">{m.text}</div>
 
-            {m.code && (
-              <pre className="mt-2.5 rounded-lg border border-[#1E293B] bg-[#0B0F17] p-3 text-[11px] font-mono text-cyan-300 overflow-x-auto">
-                <code>{m.code}</code>
-              </pre>
-            )}
+            {m.code && <CodeBlock code={m.code} />}
 
-            {m.lessonLink && (
-              <Link
-                to={`/lesson/${m.lessonLink.moduleId}/${m.lessonLink.lessonId}`}
-                onClick={onClose}
-                className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-bold text-cyan-400 hover:text-cyan-300"
-              >
-                Open related lesson <ArrowUpRight className="w-3 h-3" />
-              </Link>
+            {(m.lessonLink || m.labLink) && (
+              <div className="mt-3 pt-2.5 border-t border-[#1E293B] flex flex-wrap items-center gap-3">
+                {m.lessonLink && (
+                  <Link
+                    to={`/lesson/${m.lessonLink.moduleId}/${m.lessonLink.lessonId}`}
+                    onClick={onClose}
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-cyan-400 hover:text-cyan-300"
+                  >
+                    Open related lesson <ArrowUpRight className="w-3 h-3" />
+                  </Link>
+                )}
+                {m.labLink && (
+                  <Link
+                    to={m.labLink}
+                    onClick={onClose}
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-sky-400 hover:text-sky-300"
+                  >
+                    <Cpu className="w-3 h-3" /> Open Visual Lab
+                  </Link>
+                )}
+              </div>
             )}
           </div>
         ))}
@@ -145,7 +202,7 @@ export default function AssistantPanel({ open, onClose }) {
       </div>
 
       {/* Quick chips */}
-      <div className="px-3 py-2 border-t border-[#1E293B] bg-[#0B0F17]/60">
+      <div className="px-3 py-2 border-t border-[#1E293B] bg-[#0B0F17]/70">
         <div className="flex gap-1.5 overflow-x-auto pb-1">
           {QUICK_QUESTIONS.map((q) => (
             <button
@@ -171,7 +228,7 @@ export default function AssistantPanel({ open, onClose }) {
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Ask a C question (pointer, malloc, struct...)"
+          placeholder="Ask a C question or paste an error..."
           className="flex-1 px-3 py-2 rounded-xl bg-[#0B0F17] border border-[#1E293B] text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500/50"
         />
         <button
