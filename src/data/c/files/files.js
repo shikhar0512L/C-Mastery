@@ -101,6 +101,7 @@ export const filesBasics = {
       solution:
         '#include <stdio.h>\nint main() {\n    FILE *fp = fopen("missing.txt", "r");\n    if (fp == NULL) {\n        printf("File error");\n        return 1;\n    }\n    char b[50];\n    fscanf(fp, "%s", b);\n    printf("%s", b);\n    fclose(fp);\n    return 0;\n}',
       expectedOutput: 'File error',
+      allowNonZeroExit: true,
       explanation: 'Always check fp == NULL before reading.',
     },
   ],

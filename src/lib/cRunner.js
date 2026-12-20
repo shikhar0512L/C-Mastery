@@ -77,8 +77,10 @@ export async function runCodeChallenge(code, testCases = []) {
       const run = await runC(code, tc.input || "");
       const actual = (run.stdout || "").trim();
       const expected = (tc.expectedOutput || "").trim();
+      const exitStatusAccepted =
+        run.status === "Accepted" || tc.allowNonZeroExit === true;
       const passed =
-        run.status === "Accepted" &&
+        exitStatusAccepted &&
         normalizeOutput(actual) === normalizeOutput(expected);
 
       results.push({

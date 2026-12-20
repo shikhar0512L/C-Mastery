@@ -12,7 +12,11 @@ export default function DebugCodeChallenge({ challenge, onComplete }) {
     setResult(null)
     try {
       const res = await testC(code, [
-        { input: '', expectedOutput: challenge.expectedOutput || 'Hello' },
+        {
+          input: '',
+          expectedOutput: challenge.expectedOutput || 'Hello',
+          allowNonZeroExit: challenge.allowNonZeroExit === true,
+        },
       ])
       setResult(res)
       if (res.passed) onComplete()
