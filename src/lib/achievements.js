@@ -21,6 +21,13 @@ export const ACHIEVEMENTS = [
     xp: 50,
   },
   {
+    id: 'xp_1000',
+    title: '1000 XP Legend',
+    desc: 'Earn 1000 total XP',
+    icon: '💎',
+    xp: 100,
+  },
+  {
     id: 'streak_3',
     title: '3-Day Streak',
     desc: 'Code 3 days in a row',
@@ -41,24 +48,35 @@ export const ACHIEVEMENTS = [
     icon: '🎓',
     xp: 100,
   },
+  {
+    id: 'course_master',
+    title: 'CMastery Legend',
+    desc: 'Master all 10 C modules (Full Curriculum)',
+    icon: '👑',
+    xp: 250,
+  },
 ]
 
 export function checkNewAchievements(state, modules = []) {
   const unlockedNow = []
+  const has = (id) => state.achievements.includes(id)
 
-  if (state.completedLessons.length >= 1 && !state.achievements.includes('first_lesson')) {
+  if (state.completedLessons.length >= 1 && !has('first_lesson')) {
     unlockedNow.push('first_lesson')
   }
-  if (state.xp >= 100 && !state.achievements.includes('xp_100')) {
+  if (state.xp >= 100 && !has('xp_100')) {
     unlockedNow.push('xp_100')
   }
-  if (state.xp >= 500 && !state.achievements.includes('xp_500')) {
+  if (state.xp >= 500 && !has('xp_500')) {
     unlockedNow.push('xp_500')
   }
-  if (state.streak >= 3 && !state.achievements.includes('streak_3')) {
+  if (state.xp >= 1000 && !has('xp_1000')) {
+    unlockedNow.push('xp_1000')
+  }
+  if (state.streak >= 3 && !has('streak_3')) {
     unlockedNow.push('streak_3')
   }
-  if (state.streak >= 7 && !state.achievements.includes('streak_7')) {
+  if (state.streak >= 7 && !has('streak_7')) {
     unlockedNow.push('streak_7')
   }
 
@@ -67,9 +85,22 @@ export function checkNewAchievements(state, modules = []) {
       m.lessons.length > 0 &&
       m.lessons.every((l) => state.completedLessons.includes(l.id))
   )
-  if (hasMasteredModule && !state.achievements.includes('module_master')) {
+  if (hasMasteredModule && !has('module_master')) {
     unlockedNow.push('module_master')
   }
 
-  return unlockedNow.map((id) => ACHIEVEMENTS.find((a) => a.id === id)).filter(Boolean)
+  const allModulesMastered =
+    modules.length > 0 &&
+    modules.every(
+      (m) =>
+        m.lessons.length > 0 &&
+        m.lessons.every((l) => state.completedLessons.includes(l.id))
+    )
+  if (allModulesMastered && !has('course_master')) {
+    unlockedNow.push('course_master')
+  }
+
+  return unlockedNow
+    .map((id) => ACHIEVEMENTS.find((a) => a.id === id))
+    .filter(Boolean)
 }

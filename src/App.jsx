@@ -70,7 +70,15 @@ export default function App() {
 
       <footer className="border-t border-[#1E293B] py-8 text-center text-xs text-slate-500">
         Built with <span className="text-rose-500">❤️</span> by{' '}
-        <span className="text-slate-300 font-semibold">Shikhar Singh</span> · Free forever
+        <a
+          href="https://shikhar-singh-in.web.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-slate-300 font-semibold hover:text-cyan-400 transition"
+        >
+          Shikhar Singh
+        </a>{' '}
+        · Free forever
       </footer>
 
       {/* Floating AI Assistant */}
